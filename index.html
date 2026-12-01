@@ -1,202 +1,121 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prathyush Studio  -  Indie Apps &amp; Open-Source Hub</title>
+  <title>Prathyush Studio - Apps &amp; Open-Source Portfolio</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #06070b;
-      --accent: #e2e8f0;
-      --indigo: #818cf8;
-      --sky: #38bdf8;
-      --violet: #c084fc;
-      --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.035) 50%, rgba(129, 140, 248, 0.08) 100%);
-      --glass-border: rgba(255, 255, 255, 0.22);
-      --glass-blur: 22px;
-      --glass-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.36), inset 0 -1px 0 rgba(129, 140, 248, 0.22);
-    }
-
-    body.theme-frosted {
-      --glass-bg: linear-gradient(155deg, rgba(226, 232, 240, 0.16) 0%, rgba(148, 163, 184, 0.07) 100%);
-      --glass-border: rgba(255, 255, 255, 0.30);
-      --glass-blur: 32px;
-      --glass-shadow: 0 22px 54px rgba(0, 0, 0, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.48);
-    }
-
-    body.theme-neon {
-      --glass-bg: linear-gradient(135deg, rgba(14, 17, 28, 0.80) 0%, rgba(10, 12, 22, 0.90) 100%);
-      --glass-border: rgba(129, 140, 248, 0.62);
-      --glass-blur: 18px;
-      --glass-shadow: 0 0 38px rgba(56, 189, 248, 0.22), 0 20px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(192, 132, 252, 0.65);
-    }
-
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
-      color: #f8fafc;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f4f5f8;
+      color: #0e1016;
       overflow-x: hidden;
     }
-
     .font-display { font-family: 'Space Grotesk', 'Inter', sans-serif; }
 
-    #bgCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    #cursorSpotlight {
-      position: fixed;
-      width: 580px;
-      height: 580px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(129, 140, 248, 0.16) 0%, rgba(56, 189, 248, 0.07) 38%, transparent 70%);
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      z-index: 1;
-      transition: opacity 0.3s ease;
-      mix-blend-mode: screen;
-    }
-
-    .liquid-glass {
+    /* Hero Stage Themes (Midnight Grid / Sky Clouds / Editorial Coral) */
+    .hero-stage {
       position: relative;
-      background: var(--glass-bg);
-      backdrop-filter: blur(var(--glass-blur)) saturate(175%);
-      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(175%);
-      border: 1px solid var(--glass-border);
-      box-shadow: var(--glass-shadow);
+      transition: background 0.55s ease, color 0.35s ease;
       overflow: hidden;
     }
-
-    .liquid-glass::before {
+    .hero-stage[data-stage="midnight"] {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(56, 189, 248, 0.16), transparent 52%),
+        radial-gradient(circle at 18% 82%, rgba(129, 140, 248, 0.18), transparent 45%),
+        radial-gradient(circle at 85% 78%, rgba(251, 113, 133, 0.14), transparent 45%),
+        linear-gradient(180deg, #0b0c10 0%, #101218 100%);
+      color: #ffffff;
+    }
+    .hero-stage[data-stage="midnight"]::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(
-        420px circle at var(--mx, 50%) var(--my, 0%),
-        rgba(255, 255, 255, 0.18),
-        rgba(129, 140, 248, 0.08) 40%,
-        transparent 70%
-      );
-      opacity: 0;
-      transition: opacity 0.35s ease;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 85%);
       pointer-events: none;
     }
 
-    .liquid-glass:hover::before { opacity: 1; }
-
-    .shimmer-text {
-      background: linear-gradient(110deg, #ffffff 8%, #e2e8f0 28%, #38bdf8 48%, #818cf8 68%, #c084fc 84%, #ffffff 100%);
-      background-size: 240% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      animation: shimmerFlow 6s linear infinite;
+    .hero-stage[data-stage="sky"] {
+      background:
+        radial-gradient(ellipse at 20% 85%, rgba(255, 255, 255, 0.72), transparent 48%),
+        radial-gradient(ellipse at 82% 82%, rgba(255, 255, 255, 0.65), transparent 46%),
+        radial-gradient(ellipse at 50% 96%, rgba(255, 255, 255, 0.85), transparent 42%),
+        linear-gradient(180deg, #0263d1 0%, #0d91f2 52%, #59c3ff 100%);
+      color: #ffffff;
     }
 
-    @keyframes shimmerFlow {
-      0% { background-position: 0% center; }
-      100% { background-position: 240% center; }
+    .hero-stage[data-stage="coral"] {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.24), transparent 42%),
+        radial-gradient(circle at 15% 85%, rgba(254, 215, 170, 0.28), transparent 48%),
+        linear-gradient(145deg, #ff5d63 0%, #ff7369 52%, #fb607f 100%);
+      color: #ffffff;
     }
 
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-12px) rotate(1deg); }
-    }
-    .animate-float { animation: floatSlow 6.5s ease-in-out infinite; }
-
-    @keyframes pulseRing {
-      0% { transform: scale(0.94); opacity: 0.72; }
-      70% { transform: scale(1.22); opacity: 0; }
-      100% { transform: scale(1.22); opacity: 0; }
-    }
-    .pulse-ring::after {
-      content: "";
-      position: absolute;
-      inset: -4px;
-      border-radius: inherit;
-      border: 1.5px solid rgba(129, 140, 248, 0.65);
-      animation: pulseRing 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-      pointer-events: none;
-    }
-
-    @keyframes borderSpin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    .glow-border-wrap {
+    /* 3D Fanned Carousel Deck (Image 1 & 2 Inspired) */
+    .fan-viewport {
       position: relative;
-      padding: 1.5px;
-      border-radius: 9999px;
+      height: 340px;
+      perspective: 1200px;
+      touch-action: pan-y;
+    }
+    @media (min-width: 640px) {
+      .fan-viewport { height: 370px; }
+    }
+    .fan-card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 248px;
+      height: 312px;
+      margin-left: -124px;
+      margin-top: -156px;
+      border-radius: 30px;
+      transition: transform 0.55s cubic-bezier(0.22, 1.15, 0.36, 1), opacity 0.45s ease, box-shadow 0.45s ease, filter 0.45s ease;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
       overflow: hidden;
-      display: inline-flex;
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
     }
-    .glow-border-wrap::before {
-      content: "";
-      position: absolute;
-      inset: -120%;
-      background: conic-gradient(from 0deg, transparent 0%, #38bdf8 22%, #818cf8 42%, #c084fc 60%, transparent 78%);
-      animation: borderSpin 4.5s linear infinite;
-    }
-    .glow-border-inner {
-      position: relative;
-      z-index: 1;
-      border-radius: 9999px;
+    @media (min-width: 640px) {
+      .fan-card {
+        width: 268px;
+        height: 332px;
+        margin-left: -134px;
+        margin-top: -166px;
+      }
     }
 
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+    /* Bento Card Hover Lift */
+    .bento-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
     }
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marqueeScroll 24s linear infinite;
-    }
-    .marquee-track:hover { animation-play-state: paused; }
-
-    body.motion-calm .shimmer-text,
-    body.motion-calm .animate-float,
-    body.motion-calm .pulse-ring::after,
-    body.motion-calm .glow-border-wrap::before,
-    body.motion-calm .marquee-track {
-      animation: none !important;
+    @media (hover: hover) {
+      .bento-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 22px 45px rgba(14, 16, 22, 0.10);
+      }
     }
 
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px) scale(0.98);
-      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .tilt-card {
-      transform-style: preserve-3d;
-      transition: transform 0.18s ease-out, box-shadow 0.25s ease;
-      will-change: transform;
-    }
-
+    /* Floating Bottom Dock */
     .dock-track {
-      background: linear-gradient(180deg, rgba(14, 16, 24, 0.88), rgba(6, 7, 12, 0.96));
-      backdrop-filter: blur(26px) saturate(185%);
-      -webkit-backdrop-filter: blur(26px) saturate(185%);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      background: rgba(14, 16, 22, 0.90);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.38);
     }
     .dock-lens {
       position: absolute;
@@ -204,257 +123,199 @@
       bottom: 5px;
       left: 6px;
       border-radius: 9999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.08) 52%, rgba(129, 140, 248, 0.24) 100%);
-      border: 1.25px solid rgba(255, 255, 255, 0.6);
-      box-shadow: 0 0 26px rgba(129, 140, 248, 0.32), inset 0 1px 1px rgba(255, 255, 255, 0.7);
-      transition: transform 0.45s cubic-bezier(0.22, 1.28, 0.36, 1), width 0.35s ease;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      transition: transform 0.4s cubic-bezier(0.22, 1.25, 0.36, 1), width 0.3s ease;
       pointer-events: none;
-    }
-
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    @media (max-width: 767px), (pointer: coarse) {
-      #cursorSpotlight { display: none !important; }
-      .animate-float { animation: none !important; }
-      .liquid-glass { backdrop-filter: blur(14px) saturate(145%); -webkit-backdrop-filter: blur(14px) saturate(145%); }
     }
 
     nav[aria-label="Primary navigation"] {
       padding-bottom: max(12px, env(safe-area-inset-bottom));
     }
 
-    #toast {
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    #toast { transition: opacity 0.25s ease, transform 0.25s ease; }
   </style>
 </head>
-<body class="antialiased selection:bg-[#818CF8] selection:text-white">
-  <canvas id="bgCanvas"></canvas>
-  <div id="cursorSpotlight"></div>
+<body class="antialiased selection:bg-[#7C7CF8] selection:text-white">
 
-  <!-- Top Frosted Control Bar -->
-  <header class="fixed top-0 inset-x-0 z-40 px-4 sm:px-6 pt-4 pointer-events-none">
-    <div class="max-w-6xl mx-auto liquid-glass rounded-full px-4 sm:px-5 py-2.5 flex items-center justify-between gap-3 pointer-events-auto">
-      <a href="#home" class="flex items-center gap-3 group">
-        <span class="relative w-9 h-9 rounded-full bg-[#0c0e16] border border-white/25 flex items-center justify-center shadow-[0_0_20px_rgba(129,140,248,0.35)] group-hover:scale-105 transition-transform">
-          <svg viewBox="0 0 40 40" class="w-5 h-5" fill="none" aria-hidden="true">
-            <path d="M20 5L33 12.5V27.5L20 35L7 27.5V12.5L20 5Z" stroke="#E2E8F0" stroke-width="2.2"/>
-            <circle cx="20" cy="20" r="4.5" fill="#818CF8"/>
-          </svg>
+  <!-- HERO STAGE: Fanned 3D Card Deck + Switchable Midnight / Sky / Coral Canvas -->
+  <section id="home" class="hero-stage rounded-b-[36px] sm:rounded-b-[52px] shadow-2xl" data-stage="midnight">
+    <!-- Top Header -->
+    <header class="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-4 flex items-center justify-between gap-3">
+      <a href="#home" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center font-display font-bold text-sm text-white">
+          P
         </span>
-        <div class="leading-tight">
-          <div class="font-display font-bold text-sm sm:text-base tracking-tight text-white">Prathyush Studio</div>
-          <div class="text-[11px] text-slate-400 hidden sm:block">Indie Apps &amp; Open-Source Lab</div>
-        </div>
+        <span class="font-display font-bold text-sm sm:text-base tracking-tight text-white">Prathyush Studio</span>
       </a>
 
-      <div class="flex items-center gap-2">
-        <div class="hidden md:flex items-center gap-1 bg-black/45 border border-white/10 rounded-full p-1" role="group" aria-label="Glass surface style">
-          <button type="button" data-glass="liquid" class="glass-mode-btn px-3 py-1 rounded-full text-xs font-medium bg-white text-[#06070B] transition">Liquid</button>
-          <button type="button" data-glass="frosted" class="glass-mode-btn px-3 py-1 rounded-full text-xs font-medium text-white/70 hover:text-white transition">Frosted</button>
-          <button type="button" data-glass="neon" class="glass-mode-btn px-3 py-1 rounded-full text-xs font-medium text-white/70 hover:text-white transition">Neon Rim</button>
-        </div>
+      <!-- Stage Mood Switcher (Combines all 3 hero visual styles!) -->
+      <div class="flex items-center gap-1 bg-black/25 backdrop-blur-md border border-white/20 rounded-full p-1" role="group" aria-label="Hero backdrop style">
+        <button type="button" data-stage-btn="midnight" class="stage-btn px-3 py-1 rounded-full text-xs font-semibold bg-white text-[#0e1016] transition">Dark</button>
+        <button type="button" data-stage-btn="sky" class="stage-btn px-3 py-1 rounded-full text-xs font-semibold text-white/80 hover:text-white transition">Sky</button>
+        <button type="button" data-stage-btn="coral" class="stage-btn px-3 py-1 rounded-full text-xs font-semibold text-white/80 hover:text-white transition">Coral</button>
+      </div>
 
-        <button id="motionToggleBtn" type="button" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/15 border border-white/15 text-sky-300 transition flex items-center gap-1.5">
-          <span id="motionDot" class="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_8px_#38BDF8]"></span>
-          <span id="motionLabel">Kinetic</span>
-        </button>
+      <a href="https://github.com/prathyushin" target="_blank" rel="noopener noreferrer"
+         class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#d9ff52] hover:bg-[#e5ff80] text-[#0e1016] font-bold text-xs transition">
+        GitHub ↗
+      </a>
+    </header>
 
-        <a href="https://github.com/prathyushin" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-[#06070B] hover:bg-indigo-200 transition">
-          GitHub ↗
+    <!-- Centered Bold Hero Copy -->
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10 text-center space-y-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-xs font-semibold text-white/90">
+        <span class="w-2 h-2 rounded-full bg-[#d9ff52]"></span>
+        5 Open-Source Apps &amp; Tools
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-6xl font-bold tracking-tight leading-[1.06] text-white">
+        Own the craft.<br/>Keep the vibe.
+      </h1>
+
+      <p class="text-sm sm:text-base text-white/80 max-w-xl mx-auto leading-relaxed">
+        Independent Android apps, offline music players, alert trackers, and personal knowledge tools built by <strong class="text-white">Prathyush</strong> and <strong class="text-white">Pranav</strong>.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <a href="#projects" class="px-6 py-3 rounded-full bg-[#d9ff52] hover:bg-[#e7ff8a] text-[#0e1016] font-bold text-sm transition active:scale-95">
+          Explore Portfolio ↓
+        </a>
+        <a href="https://github.com/prathyushin/Doomscroll-/releases/download/v2.1.3/DoomScroll-v2.1.3.apk"
+           target="_blank" rel="noopener noreferrer"
+           class="px-6 py-3 rounded-full bg-white/14 hover:bg-white/22 backdrop-blur-md border border-white/25 text-white font-semibold text-sm transition">
+          Doom Scroll APK ↓
         </a>
       </div>
     </div>
-  </header>
 
-  <main class="relative z-10 pb-36">
-    <!-- HERO SECTION -->
-    <section id="home" class="lg:min-h-screen flex items-center pt-24 sm:pt-28 pb-12 sm:pb-16 px-4 sm:px-6 overflow-x-clip">
-      <div class="max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-        <!-- Left Copy -->
-        <div class="lg:col-span-6 space-y-6">
-          <div class="inline-flex items-center gap-2.5 liquid-glass rounded-full px-4 py-1.5 text-xs font-semibold text-sky-300">
-            <span class="relative flex h-2.5 w-2.5">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-400"></span>
-            </span>
-            Fresh Releases Live • All Projects in One Hub
-          </div>
+    <!-- Interactive 3D Fanned Card Deck (5 Projects) -->
+    <div class="relative z-10 max-w-5xl mx-auto px-2 sm:px-6 pt-6 pb-10">
+      <div id="fanViewport" class="fan-viewport">
+        <!-- 5 Fanned Cards rendered by JS -->
+      </div>
 
-          <h1 class="font-display text-4xl sm:text-6xl lg:text-[62px] font-bold tracking-tight leading-[1.04]">
-            Every app we craft,<br/>
-            <span class="shimmer-text">all in one place.</span>
-          </h1>
-
-          <p class="text-base sm:text-lg text-slate-300 max-w-xl leading-relaxed">
-            Offline music players, knowledge tools, and calmer Android apps built by <span class="text-white font-semibold">Prathyush</span> &amp; <span class="text-white font-semibold">Pranav</span>. Open-source, zero ads, zero trackers.
-          </p>
-
-          <div class="flex flex-wrap items-center gap-3.5 pt-2">
-            <div class="glow-border-wrap pulse-ring">
-              <a href="#projects"
-                 class="glow-border-inner inline-flex items-center gap-2.5 bg-white hover:bg-indigo-100 text-[#06070B] font-bold text-sm sm:text-base px-6 py-3.5 transition-transform active:scale-95">
-                <span>Explore All Projects</span>
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
-            <a href="https://github.com/prathyushin/Doomscroll-/releases/download/v2.1.3/DoomScroll-v2.1.3.apk"
-               target="_blank" rel="noopener noreferrer"
-               class="liquid-glass rounded-full px-6 py-3.5 text-sm sm:text-base font-semibold text-white hover:border-indigo-300/60 transition">
-              Latest APK ↓
-            </a>
-          </div>
-
-          <!-- 3-Up Frosted Stat Pills -->
-          <div class="grid grid-cols-3 gap-3 max-w-md pt-4">
-            <div class="liquid-glass rounded-2xl p-3.5 text-center">
-              <div class="font-display text-2xl font-bold text-white">5</div>
-              <div class="text-[11px] text-slate-400 mt-0.5">Featured Apps</div>
-            </div>
-            <div class="liquid-glass rounded-2xl p-3.5 text-center">
-              <div class="font-display text-2xl font-bold text-sky-300">Multi</div>
-              <div class="text-[11px] text-slate-400 mt-0.5">Kotlin &amp; Dart</div>
-            </div>
-            <div class="liquid-glass rounded-2xl p-3.5 text-center">
-              <div class="font-display text-2xl font-bold text-indigo-300">100%</div>
-              <div class="text-[11px] text-slate-400 mt-0.5">Open &amp; Local</div>
-            </div>
-          </div>
+      <!-- Carousel Controls & Active Card Quick Action -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+        <div class="flex items-center gap-2">
+          <button id="prevCardBtn" type="button" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold flex items-center justify-center transition" aria-label="Previous project">←</button>
+          <div id="fanDots" class="flex items-center gap-1.5 px-2"></div>
+          <button id="nextCardBtn" type="button" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold flex items-center justify-center transition" aria-label="Next project">→</button>
         </div>
+        <button id="openActiveCardBtn" type="button" class="px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-semibold text-white transition">
+          Inspect selected app →
+        </button>
+      </div>
+    </div>
+  </section>
 
-        <!-- Right Interactive 3D Multi-App Showcase Deck -->
-        <div class="lg:col-span-6 flex justify-center">
-          <div id="phoneTilt" class="tilt-card animate-float relative w-full max-w-[420px]">
-            <div class="absolute -inset-6 rounded-[44px] bg-gradient-to-tr from-sky-500/20 via-indigo-500/20 to-purple-500/25 blur-2xl pointer-events-none"></div>
+  <!-- EDITORIAL STATEMENT (Image 1 Inspired) -->
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-16 pb-10 text-center space-y-5">
+    <div class="text-xs font-bold uppercase tracking-[0.22em] text-slate-500">What we build</div>
+    <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-[#0e1016] leading-tight">
+      Independent apps made to feel
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-0.5 rounded-full bg-[#38bdf8] text-white text-2xl sm:text-4xl align-middle">faster</span>
+      and
+      <span class="inline-flex items-center gap-1.5 px-3.5 py-0.5 rounded-full bg-[#d9ff52] text-[#0e1016] text-2xl sm:text-4xl align-middle">calmer</span>
+    </h2>
+  </section>
 
-            <div class="liquid-glass rounded-[36px] p-5 border-white/25 relative space-y-4">
-              <div class="flex items-center justify-between px-1">
-                <span class="text-xs font-bold uppercase tracking-[0.18em] text-indigo-300">Live App Deck</span>
-                <span class="text-[11px] text-slate-400">Tap any project to preview</span>
-              </div>
-
-              <!-- Switcher across ALL 4 projects -->
-              <div class="flex items-center gap-1.5 p-1.5 rounded-2xl bg-black/50 border border-white/10 overflow-x-auto no-scrollbar">
-                <button type="button" data-deck="market-alerts" class="deck-tab-btn shrink-0 py-2 px-3 rounded-xl text-xs font-semibold bg-white text-[#06070B] transition whitespace-nowrap">Market Alerts</button>
-                <button type="button" data-deck="musicgallery" class="deck-tab-btn shrink-0 py-2 px-3 rounded-xl text-xs font-semibold text-white/70 hover:text-white transition whitespace-nowrap">MusicGallery</button>
-                <button type="button" data-deck="music-collector" class="deck-tab-btn shrink-0 py-2 px-3 rounded-xl text-xs font-semibold text-white/70 hover:text-white transition whitespace-nowrap">Collector</button>
-                <button type="button" data-deck="knowledge-gallery" class="deck-tab-btn shrink-0 py-2 px-3 rounded-xl text-xs font-semibold text-white/70 hover:text-white transition whitespace-nowrap">Knowledge</button>
-                <button type="button" data-deck="doomscroll" class="deck-tab-btn shrink-0 py-2 px-3 rounded-xl text-xs font-semibold text-white/70 hover:text-white transition whitespace-nowrap">Doom Scroll</button>
-              </div>
-
-              <!-- Dynamic Multi-Project Preview Screen -->
-              <div id="deckScreen" class="rounded-[24px] bg-[#0b0d14]/90 border border-white/10 p-5 min-h-[250px] flex flex-col justify-between relative overflow-hidden">
-                <!-- Populated by JS -->
-              </div>
-            </div>
-          </div>
+  <!-- BENTO PORTFOLIO GRID (Image 4 + Image 3 Inspired) -->
+  <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+    <!-- Top Bento Identity + Stats Row (Directly inspired by Image 4!) -->
+    <div class="grid md:grid-cols-12 gap-5 mb-8">
+      <!-- Periwinkle Maker Card -->
+      <div class="bento-card md:col-span-5 rounded-[32px] bg-[#7c7cf8] text-white p-7 flex flex-col justify-between min-h-[270px] relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-semibold">About Us</span>
+          <a href="https://github.com/prathyushin" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-sm font-bold transition" aria-label="GitHub profile">↗</a>
+        </div>
+        <div class="my-5">
+          <div class="text-white/80 text-sm font-medium">Hello, we are</div>
+          <div class="font-display text-3xl sm:text-4xl font-bold leading-tight mt-1">Prathyush &amp;<br/>Pranav</div>
+        </div>
+        <div class="flex items-center justify-between text-xs text-white/85 pt-3 border-t border-white/20">
+          <span>Kerala, India</span>
+          <span class="font-mono">@prathyushin</span>
         </div>
       </div>
-    </section>
 
-    <!-- KINETIC MARQUEE ACROSS ALL PROJECTS -->
-    <div class="py-5 border-y border-white/10 bg-white/[0.02] overflow-hidden">
-      <div class="marquee-track gap-8 text-xs sm:text-sm font-display uppercase tracking-[0.22em] text-slate-400">
-        <span class="flex items-center gap-8">
-          <span class="text-rose-300">• MARKET ALERTS</span>
-          <span class="text-sky-300">• MUSICGALLERY OFFLINE PLAYER</span>
-          <span>• MUSIC COLLECTOR (DART)</span>
-          <span class="text-indigo-300">• KNOWLEDGE GALLERY</span>
-          <span>• DOOM SCROLL v2.1.3 ZEN</span>
-          <span class="text-purple-300">• LIQUID GLASS DESIGN</span>
-          <span>• ZERO TRACKERS</span>
-          <span class="text-white">• BUILT BY PRATHYUSH &amp; PRANAV</span>
-        </span>
-        <span class="flex items-center gap-8" aria-hidden="true">
-          <span class="text-rose-300">• MARKET ALERTS</span>
-          <span class="text-sky-300">• MUSICGALLERY OFFLINE PLAYER</span>
-          <span>• MUSIC COLLECTOR (DART)</span>
-          <span class="text-indigo-300">• KNOWLEDGE GALLERY</span>
-          <span>• DOOM SCROLL v2.1.3 ZEN</span>
-          <span class="text-purple-300">• LIQUID GLASS DESIGN</span>
-          <span>• ZERO TRACKERS</span>
-          <span class="text-white">• BUILT BY PRATHYUSH &amp; PRANAV</span>
-        </span>
+      <!-- Right Bento Column -->
+      <div class="md:col-span-7 flex flex-col gap-5">
+        <!-- Expressive Big Title + Filter Bar -->
+        <div class="bento-card rounded-[32px] bg-white p-6 sm:p-7 border border-slate-200/80 flex flex-col justify-between gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h2 class="font-display text-4xl sm:text-5xl font-bold tracking-tight text-[#0e1016]">Portfolio</h2>
+            <span class="px-3 py-1 rounded-full bg-[#0e1016] text-white text-xs font-semibold">5 Repos</span>
+          </div>
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" role="group" aria-label="Filter apps">
+            <button type="button" data-filter="all" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-[#0e1016] text-white transition">All (5)</button>
+            <button type="button" data-filter="android" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Android</button>
+            <button type="button" data-filter="music" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Music</button>
+            <button type="button" data-filter="alerts" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Alerts</button>
+            <button type="button" data-filter="knowledge" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Knowledge</button>
+          </div>
+        </div>
+
+        <!-- 3 Color-Blocked Bento Stat Tiles -->
+        <div class="grid grid-cols-3 gap-4">
+          <div class="bento-card rounded-[26px] bg-[#d9ff52] text-[#0e1016] p-5 flex flex-col justify-between min-h-[118px]">
+            <span class="text-[11px] font-bold uppercase tracking-wider opacity-70">Latest</span>
+            <div>
+              <div class="font-display text-2xl sm:text-3xl font-bold">v2.1.3</div>
+              <div class="text-xs font-medium opacity-80">Doom Scroll</div>
+            </div>
+          </div>
+          <div class="bento-card rounded-[26px] bg-[#0e1016] text-white p-5 flex flex-col justify-between min-h-[118px]">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Privacy</span>
+            <div>
+              <div class="font-display text-2xl sm:text-3xl font-bold text-[#38bdf8]">100%</div>
+              <div class="text-xs text-slate-300">On-Device</div>
+            </div>
+          </div>
+          <div class="bento-card rounded-[26px] bg-[#ffca5c] text-[#0e1016] p-5 flex flex-col justify-between min-h-[118px]">
+            <span class="text-[11px] font-bold uppercase tracking-wider opacity-70">License</span>
+            <div>
+              <div class="font-display text-2xl sm:text-3xl font-bold">MIT</div>
+              <div class="text-xs font-medium opacity-80">Open Source</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
-    <!-- ALL REPOSITORIES / PROJECTS SHOWCASE -->
-    <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 pt-24 reveal">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-        <div>
-          <div class="text-xs font-bold uppercase tracking-[0.2em] text-indigo-300 mb-2">All Repositories</div>
-          <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-tight">Our apps &amp; experiments.</h2>
-        </div>
+    <!-- All Projects Color-Blocked Bento Cards -->
+    <div id="projectsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Rendered dynamically by JS -->
+    </div>
+  </section>
 
-        <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
-          <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-white text-[#06070B] transition">All (5)</button>
-          <button type="button" data-filter="alerts" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold liquid-glass text-white/80 hover:text-white transition">Alerts (1)</button>
-          <button type="button" data-filter="music" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold liquid-glass text-white/80 hover:text-white transition">Music (2)</button>
-          <button type="button" data-filter="knowledge" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold liquid-glass text-white/80 hover:text-white transition">Knowledge (1)</button>
-          <button type="button" data-filter="android" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold liquid-glass text-white/80 hover:text-white transition">Android (1)</button>
-        </div>
-      </div>
-
-      <div id="projectsGrid" class="grid sm:grid-cols-2 gap-6">
-        <!-- Populated dynamically -->
-      </div>
-
-      <!-- Glass Shader Playground -->
-      <div class="mt-14 liquid-glass rounded-[32px] p-6 sm:p-8">
-        <div class="grid md:grid-cols-12 gap-6 items-center">
-          <div class="md:col-span-6 space-y-2">
-            <div class="text-xs font-bold uppercase tracking-[0.2em] text-sky-300">Live Glass Shader Lab</div>
-            <h3 class="font-display text-2xl font-bold text-white">Glass style preview</h3>
-            <p class="text-sm text-slate-300">Try switching between Liquid, Frosted, and Neon Rim or adjust the blur slider to change how the cards look.</p>
-          </div>
-          <div class="md:col-span-6 space-y-4">
-            <div class="grid grid-cols-3 gap-2">
-              <button type="button" data-glass="liquid" class="glass-mode-btn py-2.5 rounded-2xl text-xs font-semibold bg-white text-[#06070B] transition">Liquid</button>
-              <button type="button" data-glass="frosted" class="glass-mode-btn py-2.5 rounded-2xl text-xs font-semibold bg-white/10 text-white hover:bg-white/15 transition">Frosted</button>
-              <button type="button" data-glass="neon" class="glass-mode-btn py-2.5 rounded-2xl text-xs font-semibold bg-white/10 text-white hover:bg-white/15 transition">Neon Rim</button>
-            </div>
-            <div class="space-y-1.5">
-              <div class="flex justify-between text-xs text-slate-300">
-                <span>Backdrop Blur Depth</span>
-                <span id="blurReadout" class="text-sky-300 font-mono">22px</span>
-              </div>
-              <input id="blurSlider" type="range" min="8" max="42" value="22" class="w-full accent-indigo-400 cursor-pointer" aria-label="Adjust glass backdrop blur" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT & CREDITS -->
-    <section id="about" class="max-w-4xl mx-auto px-4 sm:px-6 pt-24 reveal">
-      <div class="liquid-glass rounded-[34px] p-8 sm:p-12 text-center space-y-5">
-        <div class="w-16 h-16 mx-auto rounded-full bg-[#0c0e16] border border-white/25 flex items-center justify-center shadow-[0_0_36px_rgba(129,140,248,0.35)]">
-          <svg viewBox="0 0 40 40" class="w-8 h-8" fill="none" aria-hidden="true">
-            <path d="M20 5L33 12.5V27.5L20 35L7 27.5V12.5L20 5Z" stroke="#E2E8F0" stroke-width="2.2"/>
-            <circle cx="20" cy="20" r="4.5" fill="#818CF8"/>
-          </svg>
-        </div>
-        <div class="w-10 h-0.5 bg-indigo-400/70 mx-auto rounded-full"></div>
-        <div class="text-xs uppercase tracking-[0.22em] text-slate-400">About Us</div>
-        <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Built by Pranav and Prathyush</h3>
-        <p class="text-sm sm:text-base text-slate-300 max-w-lg mx-auto leading-relaxed">
-          We build simple, private apps we actually use ourselves: offline music players, knowledge tools, and a calmer way to use Instagram.
+  <!-- ABOUT & FOOTER CARD -->
+  <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 pb-32">
+    <div class="rounded-[34px] bg-[#0e1016] text-white p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-xl">
+        <div class="text-xs font-bold uppercase tracking-[0.2em] text-[#d9ff52]">Built by Pranav and Prathyush</div>
+        <h3 class="font-display text-2xl sm:text-3xl font-bold">Simple, private tools built for daily use.</h3>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          Everything here is built without ads or hidden tracking. Grab the latest APK, browse the code on GitHub, or open an issue if you have feedback.
         </p>
-        <div class="flex flex-wrap justify-center gap-3 pt-2">
-          <a href="https://github.com/prathyushin" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-white text-[#06070B] hover:bg-indigo-100 text-sm font-bold transition">
-            @prathyushin on GitHub ↗
-          </a>
-          <a href="https://is-a.dev/" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-sm font-semibold text-white transition">
-            Claim Free .is-a.dev Domain ↗
-          </a>
-        </div>
       </div>
-    </section>
-  </main>
+      <div class="flex flex-wrap gap-3">
+        <a href="https://github.com/prathyushin" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-full bg-white text-[#0e1016] hover:bg-slate-200 font-bold text-sm transition">
+          GitHub Profile ↗
+        </a>
+        <a href="https://github.com/prathyushin/Doomscroll-/issues" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-full bg-white/12 hover:bg-white/20 border border-white/15 text-white font-semibold text-sm transition">
+          Send Feedback
+        </a>
+      </div>
+    </div>
+  </section>
 
-  <!-- 3-TAB FLOATING REFRACTIVE LIQUID-GLASS DOCK (Home | Projects | About) -->
-  <nav class="fixed bottom-4 inset-x-0 z-50 flex justify-center px-4 pointer-events-none" aria-label="Primary navigation">
+  <!-- 3-TAB FLOATING BOTTOM DOCK -->
+  <nav class="fixed bottom-3 inset-x-0 z-50 flex justify-center px-4 pointer-events-none" aria-label="Primary navigation">
     <div id="dockTrack" class="dock-track relative rounded-full p-1.5 flex items-center pointer-events-auto">
       <div id="dockLens" class="dock-lens"></div>
       <button type="button" data-nav="home" class="dock-btn relative z-10 px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white transition">Home</button>
@@ -463,51 +324,55 @@
     </div>
   </nav>
 
-  <!-- PROJECT DETAIL LIQUID-GLASS MODAL -->
-  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
-    <div class="liquid-glass rounded-[28px] sm:rounded-[32px] max-w-lg w-full max-h-[85vh] overflow-y-auto p-5 sm:p-8 relative">
-      <button id="closeModalBtn" type="button" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition" aria-label="Close modal">✕</button>
+  <!-- PROJECT DETAIL MODAL -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-sm">
+    <div class="bg-white text-[#0e1016] rounded-[30px] max-w-lg w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl">
+      <button id="closeModalBtn" type="button" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-[#0e1016] font-bold flex items-center justify-center transition" aria-label="Close modal">✕</button>
       <div id="modalBody"></div>
     </div>
   </div>
 
   <!-- TOAST -->
-  <div id="toast" class="fixed top-20 right-5 z-50 opacity-0 translate-y-2 pointer-events-none liquid-glass rounded-full px-4 py-2 text-xs font-semibold text-sky-300">
-    Copied to clipboard
+  <div id="toast" class="fixed top-5 right-5 z-50 opacity-0 translate-y-2 pointer-events-none rounded-full bg-[#0e1016] text-white px-4 py-2 text-xs font-semibold shadow-lg">
+    Copied
   </div>
 
   <script>
     (function () {
       const PROJECTS = [
         {
-          id: "market-alerts",
-          name: "Market Alerts",
-          repo: "prathyushin/Market_alerts",
-          category: "alerts",
-          badge: "Alerts & Tracking",
-          stars: "GitHub Repo",
-          tagline: "Real-time market alert monitoring and notifications.",
-          description: "Market Alerts is a focused alerting project built to track market movements and deliver timely notifications cleanly from our GitHub studio.",
-          highlights: ["Repository: prathyushin/Market_alerts", "Focused market alert workflow", "Part of the Prathyush Studio suite"],
-          url: "https://github.com/prathyushin/Market_alerts",
-          downloadUrl: null,
-          accent: "#FB7185",
-          glyph: "⚡"
+          id: "doomscroll",
+          name: "Doom Scroll",
+          repo: "prathyushin/Doomscroll-",
+          category: "android",
+          badge: "Kotlin • v2.1.3",
+          tag: "Android App",
+          tagline: "Instagram DMs, Stories & Search without the Reels feed.",
+          description: "A lightweight Android app built with Kotlin and Jetpack Compose. Opens straight into Instagram with DMs, Stories, and Search working while blocking the Reels feed, adding Focus Schedules, and floating a 3-second auto-hiding dock.",
+          highlights: ["Direct APK: DoomScroll-v2.1.3.apk", "MIT License • Play-Protect-safe", "Zero trackers, 100% on-device"],
+          url: "https://github.com/prathyushin/Doomscroll-",
+          downloadUrl: "https://github.com/prathyushin/Doomscroll-/releases/download/v2.1.3/DoomScroll-v2.1.3.apk",
+          cardGradient: "linear-gradient(155deg, #1b2238 0%, #0d1019 100%)",
+          pillBg: "#d9ff52",
+          pillText: "#0e1016",
+          icon: "DS"
         },
         {
           id: "musicgallery",
           name: "MusicGallery",
           repo: "prathyushin/MusicGallery",
           category: "music",
-          badge: "Offline Music Player",
-          stars: "Open Source",
+          badge: "Offline Audio",
+          tag: "Music Player",
           tagline: "Offline music player supporting every song format.",
-          description: "MusicGallery is a full-featured offline music player built to play all song formats smoothly without streaming subscriptions, ads, or internet requirements.",
-          highlights: ["100% offline local library playback", "Plays all common audio formats", "Built-in playback controls for everyone"],
+          description: "MusicGallery is a full-featured offline music player built to play all song formats smoothly without streaming subscriptions, ads, or internet access.",
+          highlights: ["100% offline playback", "Plays all common audio formats", "Built-in playback controls"],
           url: "https://github.com/prathyushin/MusicGallery",
           downloadUrl: null,
-          accent: "#38BDF8",
-          glyph: "♫"
+          cardGradient: "linear-gradient(155deg, #1cb5ff 0%, #0077e6 100%)",
+          pillBg: "#ffffff",
+          pillText: "#0055aa",
+          icon: "MG"
         },
         {
           id: "music-collector",
@@ -515,14 +380,16 @@
           repo: "prathyushin/Music_collecter-",
           category: "music",
           badge: "Dart / Flutter",
-          stars: "Open Source",
-          tagline: "Gather, organize, and curate your music collection.",
-          description: "A Dart-powered music collection companion app designed to catalog, browse, and keep track of your favorite tracks cleanly.",
-          highlights: ["Built with Dart", "Fast, lightweight collection workflow", "Open-source on GitHub"],
+          tag: "Collection App",
+          tagline: "Organize and browse your personal music collection.",
+          description: "A Dart-powered music collection companion app designed to gather, catalog, and browse your favorite tracks cleanly.",
+          highlights: ["Built with Dart", "Fast collection workflow", "Open-source on GitHub"],
           url: "https://github.com/prathyushin/Music_collecter-",
           downloadUrl: null,
-          accent: "#C084FC",
-          glyph: "◈"
+          cardGradient: "linear-gradient(155deg, #ff5f6d 0%, #e11d48 100%)",
+          pillBg: "#ffffff",
+          pillText: "#be123c",
+          icon: "MC"
         },
         {
           id: "knowledge-gallery",
@@ -530,252 +397,201 @@
           repo: "prathyushin/Knowledge_Gallery",
           category: "knowledge",
           badge: "Knowledge Hub",
-          stars: "Open Source",
+          tag: "Reference",
           tagline: "Curated gallery for notes, ideas, and references.",
-          description: "A clean space built to organize learning resources, structured notes, and personal discoveries in one browsable gallery repository.",
-          highlights: ["Structured personal knowledge base", "Clean gallery layout", "Open-source repository"],
+          description: "A clean space built to organize learning resources, structured notes, and personal discoveries in one browsable repository.",
+          highlights: ["Structured knowledge base", "Clean gallery organization", "Open-source repository"],
           url: "https://github.com/prathyushin/Knowledge_Gallery",
           downloadUrl: null,
-          accent: "#F59E0B",
-          glyph: "K"
+          cardGradient: "linear-gradient(155deg, #8b7cf8 0%, #5b45e0 100%)",
+          pillBg: "#ffffff",
+          pillText: "#4338ca",
+          icon: "KG"
         },
         {
-          id: "doomscroll",
-          name: "Doom Scroll",
-          repo: "prathyushin/Doomscroll-",
-          category: "android",
-          badge: "Kotlin • v2.1.3 Zen",
-          stars: "1 ★",
-          tagline: "Instagram without the Reels rabbit hole.",
-          description: "Privacy-first Android app built with Kotlin & Jetpack Compose. Opens straight into Instagram with DMs, Stories, and Search intact while blocking the Reels feed, adding Focus Schedules, and floating a 3-second auto-hiding liquid-glass dock.",
-          highlights: ["Direct APK: DoomScroll-v2.1.3.apk", "MIT License & Play-Protect-safe manifest", "Zero trackers, no account, 100% on-device"],
-          url: "https://github.com/prathyushin/Doomscroll-",
-          downloadUrl: "https://github.com/prathyushin/Doomscroll-/releases/download/v2.1.3/DoomScroll-v2.1.3.apk",
-          accent: "#818CF8",
-          glyph: "◎"
+          id: "market-alerts",
+          name: "Market Alerts",
+          repo: "prathyushin/Market_alerts",
+          category: "alerts",
+          badge: "Alerts",
+          tag: "Tracker",
+          tagline: "Real-time market alert monitoring and notifications.",
+          description: "Market Alerts is a focused alerting tool built to track market movements and deliver timely updates.",
+          highlights: ["Repository: prathyushin/Market_alerts", "Focused alert workflow", "Part of Prathyush Studio"],
+          url: "https://github.com/prathyushin/Market_alerts",
+          downloadUrl: null,
+          cardGradient: "linear-gradient(155deg, #fbbf24 0%, #ea580c 100%)",
+          pillBg: "#0e1016",
+          pillText: "#ffffff",
+          icon: "MA"
         }
       ];
 
-      // --- 1. Live Obsidian + Indigo/Sky/Violet Aurora & Constellation Canvas ---
-      const canvas = document.getElementById("bgCanvas");
-      const ctx = canvas.getContext("2d");
-      let width = 0, height = 0, dpr = 1;
-      let mouse = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.35 };
-      let kineticMode = true;
-
-      const orbs = [
-        { x: 0.22, y: 0.24, r: 360, vx: 0.00028, vy: 0.00021, color: "rgba(56, 189, 248, 0.17)" },
-        { x: 0.80, y: 0.22, r: 400, vx: -0.00022, vy: 0.00025, color: "rgba(129, 140, 248, 0.19)" },
-        { x: 0.52, y: 0.80, r: 380, vx: 0.00019, vy: -0.00024, color: "rgba(192, 132, 252, 0.16)" }
-      ];
-
-      const isMobileTouch = window.innerWidth < 768 || window.matchMedia("(pointer: coarse)").matches;
-      const particles = Array.from({ length: isMobileTouch ? 22 : 52 }, () => ({
-        x: Math.random(),
-        y: Math.random(),
-        vx: (Math.random() - 0.5) * 0.0006,
-        vy: (Math.random() - 0.5) * 0.0006,
-        size: 1.1 + Math.random() * 1.8
-      }));
-
-      function resizeCanvas() {
-        dpr = isMobileTouch ? 1 : Math.min(window.devicePixelRatio || 1, 2);
-        width = window.innerWidth;
-        height = window.innerHeight;
-        canvas.width = Math.floor(width * dpr);
-        canvas.height = Math.floor(height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-
-      function renderBg() {
-        ctx.clearRect(0, 0, width, height);
-        ctx.fillStyle = "#06070B";
-        ctx.fillRect(0, 0, width, height);
-
-        const speed = kineticMode ? 1 : 0.12;
-        orbs.forEach((o) => {
-          o.x += o.vx * speed;
-          o.y += o.vy * speed;
-          if (o.x < 0.05 || o.x > 0.95) o.vx *= -1;
-          if (o.y < 0.05 || o.y > 0.95) o.vy *= -1;
-
-          const cx = o.x * width;
-          const cy = o.y * height;
-          const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, o.r);
-          g.addColorStop(0, o.color);
-          g.addColorStop(1, "transparent");
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(cx, cy, o.r, 0, Math.PI * 2);
-          ctx.fill();
-        });
-
-        particles.forEach((p, idx) => {
-          p.x += p.vx * speed;
-          p.y += p.vy * speed;
-          if (p.x < 0) p.x = 1;
-          if (p.x > 1) p.x = 0;
-          if (p.y < 0) p.y = 1;
-          if (p.y > 1) p.y = 0;
-
-          const px = p.x * width;
-          const py = p.y * height;
-
-          ctx.fillStyle = "rgba(226, 232, 240, 0.45)";
-          ctx.beginPath();
-          ctx.arc(px, py, p.size, 0, Math.PI * 2);
-          ctx.fill();
-
-          if (kineticMode) {
-            const mdist = Math.hypot(px - mouse.x, py - mouse.y);
-            if (mdist < 160) {
-              ctx.strokeStyle = `rgba(129, 140, 248, ${(1 - mdist / 160) * 0.38})`;
-              ctx.lineWidth = 0.85;
-              ctx.beginPath();
-              ctx.moveTo(px, py);
-              ctx.lineTo(mouse.x, mouse.y);
-              ctx.stroke();
-            }
-
-            for (let j = idx + 1; j < particles.length; j++) {
-              const q = particles[j];
-              const dist = Math.hypot(px - q.x * width, py - q.y * height);
-              if (dist < 105) {
-                ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 105) * 0.14})`;
-                ctx.lineWidth = 0.6;
-                ctx.beginPath();
-                ctx.moveTo(px, py);
-                ctx.lineTo(q.x * width, q.y * height);
-                ctx.stroke();
-              }
-            }
-          }
-        });
-
-        requestAnimationFrame(renderBg);
-      }
-
-      resizeCanvas();
-      window.addEventListener("resize", resizeCanvas);
-      requestAnimationFrame(renderBg);
-
-      const spotlight = document.getElementById("cursorSpotlight");
-      window.addEventListener("pointermove", (e) => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-        spotlight.style.left = `${e.clientX}px`;
-        spotlight.style.top = `${e.clientY}px`;
-      });
-
-      function bindTiltAndSheen(el) {
-        el.addEventListener("pointermove", (e) => {
-          const rect = el.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          el.style.setProperty("--mx", `${x}px`);
-          el.style.setProperty("--my", `${y}px`);
-          if (!isMobileTouch && kineticMode && el.classList.contains("tilt-card")) {
-            const rx = ((y / rect.height) - 0.5) * -9;
-            const ry = ((x / rect.width) - 0.5) * 9;
-            el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(6px)`;
-          }
-        });
-        el.addEventListener("pointerleave", () => {
-          if (el.classList.contains("tilt-card")) el.style.transform = "";
-        });
-      }
-      document.querySelectorAll(".liquid-glass, .tilt-card").forEach(bindTiltAndSheen);
-
-      // --- 2. Interactive Multi-Project Hero Deck ---
-      const deckScreen = document.getElementById("deckScreen");
-      let activeDeckId = "market-alerts";
-
-      function renderDeck() {
-        const p = PROJECTS.find((item) => item.id === activeDeckId) || PROJECTS[0];
-        deckScreen.innerHTML = `
-          <div class="space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-3">
-                <span class="w-10 h-10 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-lg font-bold" style="color:${p.accent}; box-shadow: 0 0 22px ${p.accent}35;">${p.glyph}</span>
-                <div>
-                  <div class="font-display font-bold text-lg text-white leading-tight">${p.name}</div>
-                  <div class="text-[11px] text-slate-400 font-mono">${p.repo}</div>
-                </div>
-              </div>
-              <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold bg-white/10 border border-white/15 text-slate-200">${p.badge}</span>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${p.description}</p>
-            <div class="space-y-1.5">
-              ${p.highlights.map((h) => `
-                <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-white/[0.05] border border-white/10 text-xs text-slate-200">
-                  <span style="color:${p.accent}">•</span><span>${h}</span>
-                </div>
-              `).join("")}
-            </div>
-          </div>
-          <div class="flex items-center justify-between gap-2 pt-4 mt-2 border-t border-white/10">
-            <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-sky-300 hover:underline">Open Repository ↗</a>
-            ${p.downloadUrl
-              ? `<a href="${p.downloadUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white text-[#06070B] font-bold text-xs hover:bg-indigo-100 transition">Download APK ↓</a>`
-              : `<button type="button" id="deckInspectBtn" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs transition">Clone &amp; Details →</button>`
-            }
-          </div>
-        `;
-        const inspectBtn = document.getElementById("deckInspectBtn");
-        if (inspectBtn) inspectBtn.addEventListener("click", () => openProjectModal(p.id));
-      }
-      renderDeck();
-
-      document.querySelectorAll(".deck-tab-btn").forEach((btn) => {
+      // --- 1. Hero Backdrop Mood Switcher (Dark / Sky / Coral) ---
+      const heroStage = document.getElementById("home");
+      document.querySelectorAll(".stage-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          activeDeckId = btn.dataset.deck;
-          document.querySelectorAll(".deck-tab-btn").forEach((b) => {
-            const active = b.dataset.deck === activeDeckId;
-            b.className = `deck-tab-btn shrink-0 py-2 px-3 rounded-xl text-xs font-semibold transition whitespace-nowrap ${
-              active ? "bg-white text-[#06070B]" : "text-white/70 hover:text-white"
+          const mode = btn.dataset.stageBtn;
+          heroStage.dataset.stage = mode;
+          document.querySelectorAll(".stage-btn").forEach((b) => {
+            const active = b.dataset.stageBtn === mode;
+            b.className = `stage-btn px-3 py-1 rounded-full text-xs font-semibold transition ${
+              active ? "bg-white text-[#0e1016]" : "text-white/80 hover:text-white"
             }`;
           });
-          renderDeck();
         });
       });
 
-      // --- 3. Projects Grid + Filter + Modal ---
+      // --- 2. Interactive 3D Fanned Card Deck (Image 2 & Image 1 Inspired) ---
+      const fanViewport = document.getElementById("fanViewport");
+      const fanDots = document.getElementById("fanDots");
+      let activeIndex = 0;
+
+      function buildFanDeck() {
+        fanViewport.innerHTML = PROJECTS.map((p, idx) => `
+          <div class="fan-card p-5 flex flex-col justify-between text-white" data-fan-idx="${idx}" style="background:${p.cardGradient};">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider" style="background:${p.pillBg}; color:${p.pillText};">${p.tag}</span>
+              <span class="text-xs font-semibold text-white/85">${p.badge}</span>
+            </div>
+            <div class="my-auto py-3">
+              <div class="w-14 h-14 rounded-2xl bg-white/18 backdrop-blur-md border border-white/30 flex items-center justify-center font-display text-xl font-bold mb-4">
+                ${p.icon}
+              </div>
+              <h3 class="font-display text-2xl font-bold leading-tight">${p.name}</h3>
+              <p class="text-xs text-white/85 mt-1.5 leading-relaxed">${p.tagline}</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-white/20 text-xs font-semibold">
+              <span>Tap to inspect</span>
+              <span>↗</span>
+            </div>
+          </div>
+        `).join("");
+
+        fanDots.innerHTML = PROJECTS.map((p, idx) => `
+          <button type="button" data-dot-idx="${idx}" class="h-2 rounded-full transition-all" aria-label="Show ${p.name}"></button>
+        `).join("");
+
+        fanViewport.querySelectorAll(".fan-card").forEach((card) => {
+          card.addEventListener("click", () => {
+            const idx = Number(card.dataset.fanIdx);
+            if (idx === activeIndex) {
+              openProjectModal(PROJECTS[idx].id);
+            } else {
+              activeIndex = idx;
+              layoutFanDeck();
+            }
+          });
+        });
+
+        fanDots.querySelectorAll("[data-dot-idx]").forEach((dot) => {
+          dot.addEventListener("click", () => {
+            activeIndex = Number(dot.dataset.dotIdx);
+            layoutFanDeck();
+          });
+        });
+
+        layoutFanDeck();
+      }
+
+      function layoutFanDeck() {
+        const isSmall = window.innerWidth < 640;
+        const spreadX = isSmall ? 125 : 188;
+        const cards = fanViewport.querySelectorAll(".fan-card");
+        const count = PROJECTS.length;
+
+        cards.forEach((card, idx) => {
+          let offset = idx - activeIndex;
+          if (offset > count / 2) offset -= count;
+          if (offset < -count / 2) offset += count;
+
+          const abs = Math.abs(offset);
+          const tx = offset * spreadX;
+          const ty = abs * abs * (isSmall ? 14 : 18);
+          const rotZ = offset * (isSmall ? 6 : 9);
+          const rotY = offset * -14;
+          const scale = abs === 0 ? 1.04 : abs === 1 ? 0.90 : 0.78;
+          const opacity = abs > 2 ? 0 : abs === 2 ? (isSmall ? 0 : 0.65) : abs === 1 ? 0.88 : 1;
+
+          card.style.transform = `translate3d(${tx}px, ${ty}px, ${-abs * 70}px) rotateY(${rotY}deg) rotateZ(${rotZ}deg) scale(${scale})`;
+          card.style.zIndex = String(10 - abs);
+          card.style.opacity = String(opacity);
+          card.style.pointerEvents = opacity === 0 ? "none" : "auto";
+          card.style.boxShadow = abs === 0
+            ? "0 28px 65px rgba(0, 0, 0, 0.45)"
+            : "0 14px 32px rgba(0, 0, 0, 0.25)";
+        });
+
+        fanDots.querySelectorAll("[data-dot-idx]").forEach((dot, idx) => {
+          const isCur = idx === activeIndex;
+          dot.style.width = isCur ? "22px" : "8px";
+          dot.style.background = isCur ? "#d9ff52" : "rgba(255,255,255,0.35)";
+        });
+      }
+
+      document.getElementById("prevCardBtn").addEventListener("click", () => {
+        activeIndex = (activeIndex - 1 + PROJECTS.length) % PROJECTS.length;
+        layoutFanDeck();
+      });
+      document.getElementById("nextCardBtn").addEventListener("click", () => {
+        activeIndex = (activeIndex + 1) % PROJECTS.length;
+        layoutFanDeck();
+      });
+      document.getElementById("openActiveCardBtn").addEventListener("click", () => {
+        openProjectModal(PROJECTS[activeIndex].id);
+      });
+
+      // Touch swipe on mobile carousel
+      let touchStartX = 0;
+      fanViewport.addEventListener("touchstart", (e) => {
+        touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      fanViewport.addEventListener("touchend", (e) => {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) {
+          activeIndex = dx < 0
+            ? (activeIndex + 1) % PROJECTS.length
+            : (activeIndex - 1 + PROJECTS.length) % PROJECTS.length;
+          layoutFanDeck();
+        }
+      }, { passive: true });
+
+      window.addEventListener("resize", layoutFanDeck);
+      buildFanDeck();
+
+      // --- 3. Bento Portfolio Grid + Filter ---
       const projectsGrid = document.getElementById("projectsGrid");
       let currentFilter = "all";
 
       function renderProjects() {
         const list = currentFilter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === currentFilter);
         projectsGrid.innerHTML = list.map((p) => `
-          <article class="liquid-glass tilt-card rounded-[28px] p-6 flex flex-col justify-between gap-5 cursor-pointer" data-project-id="${p.id}">
-            <div class="space-y-4">
-              <div class="flex items-center justify-between gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-lg font-bold" style="color:${p.accent}; box-shadow: 0 0 24px ${p.accent}30;">
-                  ${p.glyph}
-                </div>
-                <div class="flex items-center gap-2">
-                  <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 border border-white/15 text-slate-200">${p.badge}</span>
-                  <span class="text-xs font-medium text-sky-300">${p.stars}</span>
-                </div>
+          <article class="bento-card rounded-[30px] bg-white border border-slate-200/90 overflow-hidden flex flex-col justify-between cursor-pointer" data-project-id="${p.id}">
+            <div>
+              <div class="p-6 text-white flex items-center justify-between" style="background:${p.cardGradient};">
+                <div class="w-12 h-12 rounded-2xl bg-white/18 border border-white/30 flex items-center justify-center font-display font-bold text-lg">${p.icon}</div>
+                <span class="px-3 py-1 rounded-full text-[11px] font-bold" style="background:${p.pillBg}; color:${p.pillText};">${p.badge}</span>
               </div>
-              <div>
-                <h3 class="font-display text-2xl font-bold text-white">${p.name}</h3>
-                <p class="text-sm text-slate-300 mt-1.5 leading-relaxed">${p.tagline}</p>
+              <div class="p-6 space-y-3">
+                <div>
+                  <h3 class="font-display text-2xl font-bold text-[#0e1016]">${p.name}</h3>
+                  <p class="text-sm text-slate-600 mt-1 leading-relaxed">${p.tagline}</p>
+                </div>
+                <ul class="space-y-1 text-xs text-slate-500">
+                  ${p.highlights.map((h) => `<li>• ${h}</li>`).join("")}
+                </ul>
               </div>
-              <ul class="space-y-1.5 text-xs text-slate-300">
-                ${p.highlights.map((h) => `<li class="flex items-center gap-2"><span style="color:${p.accent}">•</span><span>${h}</span></li>`).join("")}
-              </ul>
             </div>
-            <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
-              <button type="button" data-open-modal="${p.id}" class="text-xs font-semibold text-indigo-300 hover:underline">Inspect details →</button>
+            <div class="px-6 pb-6 pt-3 flex items-center justify-between gap-2 border-t border-slate-100">
+              <button type="button" data-open-modal="${p.id}" class="text-xs font-bold text-[#0e1016] hover:underline">Details →</button>
               <div class="flex items-center gap-2">
-                ${p.downloadUrl ? `<a href="${p.downloadUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white text-[#06070B] font-bold text-xs hover:bg-indigo-100 transition">APK ↓</a>` : ""}
-                <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs transition">Repo ↗</a>
+                ${p.downloadUrl ? `<a href="${p.downloadUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-[#0e1016] text-white font-bold text-xs hover:bg-slate-800 transition">APK ↓</a>` : ""}
+                <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-[#0e1016] font-semibold text-xs transition">Repo ↗</a>
               </div>
             </div>
           </article>
         `).join("");
 
-        projectsGrid.querySelectorAll(".tilt-card").forEach(bindTiltAndSheen);
         projectsGrid.querySelectorAll("[data-open-modal]").forEach((btn) => {
           btn.addEventListener("click", (e) => {
             e.stopPropagation();
@@ -796,14 +612,15 @@
           currentFilter = btn.dataset.filter;
           document.querySelectorAll(".filter-btn").forEach((b) => {
             const active = b.dataset.filter === currentFilter;
-            b.className = `filter-btn px-4 py-2 rounded-full text-xs font-semibold transition ${
-              active ? "bg-white text-[#06070B]" : "liquid-glass text-white/80 hover:text-white"
+            b.className = `filter-btn shrink-0 px-4 py-2 rounded-full text-xs transition ${
+              active ? "font-bold bg-[#0e1016] text-white" : "font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700"
             }`;
           });
           renderProjects();
         });
       });
 
+      // --- 4. Modal & Clipboard ---
       const modal = document.getElementById("projectModal");
       const modalBody = document.getElementById("modalBody");
       function openProjectModal(id) {
@@ -812,21 +629,21 @@
         const cloneCmd = `git clone https://github.com/${p.repo}.git`;
         modalBody.innerHTML = `
           <div class="space-y-5">
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-xl font-bold" style="color:${p.accent}">${p.glyph}</div>
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl text-white flex items-center justify-center font-display font-bold text-lg" style="background:${p.cardGradient};">${p.icon}</div>
               <div>
-                <h3 class="font-display text-2xl font-bold text-white">${p.name}</h3>
-                <div class="text-xs text-slate-400 font-mono">${p.repo}</div>
+                <h3 class="font-display text-2xl font-bold text-[#0e1016]">${p.name}</h3>
+                <div class="text-xs text-slate-500 font-mono">${p.repo}</div>
               </div>
             </div>
-            <p class="text-sm text-slate-300 leading-relaxed">${p.description}</p>
-            <div class="rounded-2xl bg-black/50 border border-white/10 p-3 flex items-center justify-between gap-2">
-              <code class="text-xs text-sky-300 truncate">${cloneCmd}</code>
-              <button type="button" id="modalCopyBtn" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold text-white shrink-0">Copy</button>
+            <p class="text-sm text-slate-600 leading-relaxed">${p.description}</p>
+            <div class="rounded-2xl bg-slate-100 border border-slate-200 p-3 flex items-center justify-between gap-2">
+              <code class="text-xs text-slate-800 truncate">${cloneCmd}</code>
+              <button type="button" id="modalCopyBtn" class="px-3 py-1 rounded-full bg-[#0e1016] text-white text-xs font-semibold shrink-0">Copy</button>
             </div>
             <div class="flex flex-wrap gap-3 pt-1">
-              ${p.downloadUrl ? `<a href="${p.downloadUrl}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-white text-[#06070B] font-bold text-sm hover:bg-indigo-100 transition">Download APK ↓</a>` : ""}
-              <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-sm transition">Open on GitHub ↗</a>
+              ${p.downloadUrl ? `<a href="${p.downloadUrl}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-[#d9ff52] text-[#0e1016] font-bold text-sm hover:bg-[#e5ff80] transition">Download APK ↓</a>` : ""}
+              <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-[#0e1016] text-white font-semibold text-sm hover:bg-slate-800 transition">Open on GitHub ↗</a>
             </div>
           </div>
         `;
@@ -873,44 +690,7 @@
         showToast("Copied clone command");
       }
 
-      // --- 4. Glass Shader Switcher & Motion Toggle ---
-      function setGlassTheme(mode) {
-        document.body.classList.remove("theme-frosted", "theme-neon");
-        if (mode === "frosted") document.body.classList.add("theme-frosted");
-        if (mode === "neon") document.body.classList.add("theme-neon");
-        document.querySelectorAll(".glass-mode-btn").forEach((b) => {
-          const active = b.dataset.glass === mode;
-          b.classList.toggle("bg-white", active);
-          b.classList.toggle("text-[#06070B]", active);
-          b.classList.toggle("text-white/70", !active);
-          if (!active && !b.closest("header")) {
-            b.classList.add("bg-white/10", "text-white");
-          } else if (active && !b.closest("header")) {
-            b.classList.remove("bg-white/10", "text-white");
-          }
-        });
-      }
-      document.querySelectorAll(".glass-mode-btn").forEach((btn) => {
-        btn.addEventListener("click", () => setGlassTheme(btn.dataset.glass));
-      });
-
-      const blurSlider = document.getElementById("blurSlider");
-      const blurReadout = document.getElementById("blurReadout");
-      blurSlider.addEventListener("input", () => {
-        document.documentElement.style.setProperty("--glass-blur", `${blurSlider.value}px`);
-        blurReadout.textContent = `${blurSlider.value}px`;
-      });
-
-      const motionBtn = document.getElementById("motionToggleBtn");
-      const motionLabel = document.getElementById("motionLabel");
-      motionBtn.addEventListener("click", () => {
-        kineticMode = !kineticMode;
-        document.body.classList.toggle("motion-calm", !kineticMode);
-        motionLabel.textContent = kineticMode ? "Kinetic" : "Calm";
-        spotlight.style.opacity = kineticMode ? "1" : "0";
-      });
-
-      // --- 5. 3-Tab Gliding Refractive Liquid-Glass Bottom Dock ---
+      // --- 5. Gliding 3-Tab Bottom Dock ---
       const dockButtons = Array.from(document.querySelectorAll(".dock-btn"));
       const dockLens = document.getElementById("dockLens");
       const dockTrack = document.getElementById("dockTrack");
@@ -923,20 +703,18 @@
         const btnRect = btn.getBoundingClientRect();
         dockLens.style.width = `${btnRect.width}px`;
         dockLens.style.transform = `translateX(${btnRect.left - trackRect.left - 6}px)`;
-
         dockButtons.forEach((b) => {
-          const isCurrent = b.dataset.nav === targetNav;
-          b.classList.toggle("text-white", isCurrent);
-          b.classList.toggle("text-white/60", !isCurrent);
+          const isCur = b.dataset.nav === targetNav;
+          b.classList.toggle("text-white", isCur);
+          b.classList.toggle("text-white/60", !isCur);
         });
       }
 
       dockButtons.forEach((btn) => {
         btn.addEventListener("click", () => {
-          const target = btn.dataset.nav;
-          moveDockLens(target);
-          const section = document.getElementById(target);
-          if (section) section.scrollIntoView({ behavior: kineticMode ? "smooth" : "auto" });
+          moveDockLens(btn.dataset.nav);
+          const section = document.getElementById(btn.dataset.nav);
+          if (section) section.scrollIntoView({ behavior: "smooth" });
         });
       });
 
@@ -945,14 +723,6 @@
       setTimeout(() => moveDockLens("home"), 60);
 
       const sectionIds = ["home", "projects", "about"];
-      const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add("visible");
-        });
-      }, { threshold: 0.02, rootMargin: "0px 0px -20px 0px" });
-      setTimeout(() => document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible")), 900);
-      document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
-
       const sectionObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting && sectionIds.includes(entry.target.id)) {
